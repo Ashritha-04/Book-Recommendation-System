@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Your Recommendations - BookMood{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Perfect Books for Your {{ mood|title }} Mood! 🎯</h2>
+    <p>Here are some carefully selected books that match how you're feeling right now.</p>
+</div>
+
+{% if books %}
+<div class="book-list">
+    {% for book in books %}
+    <div class="book-card">
+        <div class="book-title">{{ book[1] }}</div>
+        <div class="book-author">by {{ book[2] }}</div>
+        <div class="book-genre">{{ book[3] }}</div>
+        <p style="margin: 15px 0; color: #555;">{{ book[5] }}</p>
+        <div class="book-rating">★ {{ book[6] }}/5.0</div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="card">
+    <h3>No books found for this mood 😔</h3>
+    <p>Try selecting a different mood or check back later for more recommendations!</p>
+    <a href="{{ url_for('recommend') }}" class="btn btn-primary">Try Again</a>
+</div>
+{% endif %}
+
+<div style="text-align: center; margin-top: 30px;">
+    <a href="{{ url_for('recommend') }}" class="btn btn-success">Get More Recommendations</a>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary" style="margin-left: 15px;">Back to Dashboard</a>
+</div>
+{% endblock %}

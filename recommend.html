@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Get Recommendations - BookMood{% endblock %}
+
+{% block content %}
+<div class="card recommend">
+    <h2>How are you feeling today? 🎭</h2>
+    <p>Select your current mood to get personalized book recommendations</p>
+    
+    <form method="POST">
+        <div class="mood-grid">
+            <label class="mood-card adventurous">
+                <input type="radio" name="mood" value="adventurous">
+                <div class="mood-content">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">🗺️</div>
+                    <h4>Adventurous</h4>
+                    <p>Ready for epic journeys and thrilling quests</p>
+                </div>
+            </label>
+            
+            <label class="mood-card romantic">
+                <input type="radio" name="mood" value="romantic">
+                <div class="mood-content">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">💕</div>
+                    <h4>Romantic</h4>
+                    <p>In the mood for love stories and heartwarming tales</p>
+                </div>
+            </label>
+            
+            <label class="mood-card dark">
+                <input type="radio" name="mood" value="dark">
+                <div class="mood-content">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">🌙</div>
+                    <h4>Dark</h4>
+                    <p>Seeking intense, mysterious, or psychological stories</p>
+                </div>
+            </label>
+            
+            <label class="mood-card peaceful">
+                <input type="radio" name="mood" value="peaceful">
+                <div class="mood-content">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">🌸</div>
+                    <h4>Peaceful</h4>
+                    <p>Want something calming and serene</p>
+                </div>
+            </label>
+            
+            <label class="mood-card motivated">
+                <input type="radio" name="mood" value="motivated">
+                <div class="mood-content">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">🚀</div>
+                    <h4>Motivated</h4>
+                    <p>Ready to learn and grow</p>
+                </div>
+            </label>
+            
+            <label class="mood-card sad">
+                <input type="radio" name="mood" value="melancholic">
+                <div class="mood-content">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">🌧️</div>
+                    <h4>Melancholic</h4>
+                    <p>Feeling reflective and contemplative</p>
+                </div>
+            </label>
+            
+            <label class="mood-card happy">
+                <input type="radio" name="mood" value="magical">
+                <div class="mood-content">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">✨</div>
+                    <h4>Magical</h4>
+                    <p>Want to escape into fantasy worlds</p>
+                </div>
+            </label>
+            
+            <label class="mood-card motivated">
+                <input type="radio" name="mood" value="inspiring">
+                <div class="mood-content">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">🌟</div>
+                    <h4>Inspiring</h4>
+                    <p>Need motivation and life stories</p>
+                </div>
+            </label>
+        </div>
+        
+        <div style="text-align: center; margin-top: 30px;">
+            <button type="submit" class="btn btn-primary" style="font-size: 1.1rem; padding: 15px 40px;">
+                Get My Recommendations 📚
+            </button>
+        </div>
+    </form>
+</div>
+{% endblock %}

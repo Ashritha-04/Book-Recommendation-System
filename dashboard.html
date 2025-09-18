@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard - BookMood{% endblock %}
+
+{% block content %}
+<div class="card dashboard">
+    <h2>Welcome back, {{ session.username }}! 🌟</h2>
+    <p>Your personal reading dashboard</p>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-number">{{ recent_recommendations|length }}</div>
+        <div class="stat-label">Recent Recommendations</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">12</div>
+        <div class="stat-label">Books Discovered</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-number">5</div>
+        <div class="stat-label">Moods Explored</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Quick Actions</h3>
+    <div style="margin-top: 20px;">
+        <a href="{{ url_for('recommend') }}" class="btn btn-primary" style="margin-right: 15px;">Get New Recommendations</a>
+        <a href="{{ url_for('recommend') }}" class="btn btn-warning">Explore Moods</a>
+    </div>
+</div>
+
+{% if recent_recommendations %}
+<div class="card">
+    <h3>Your Recent Recommendations 📚</h3>
+    <div class="book-list">
+        {% for rec in recent_recommendations %}
+        <div class="book-card">
+            <div class="book-title">{{ rec[0] }}</div>
+            <div class="book-author">by {{ rec[1] }}</div>
+            <div class="book-genre">{{ rec[2] }}</div>
+            <div style="margin-top: 10px;">
+                <span style="background: #3498db; color: white; padding: 3px 10px; border-radius: 12px; font-size: 0.8rem;">
+                    Mood: {{ rec[3] }}
+                </span>
+            </div>
+            <div style="margin-top: 8px; color: #7f8c8d; font-size: 0.9rem;">
+                Recommended on {{ rec[4][:10] }}
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+
